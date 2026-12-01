@@ -1,0 +1,14 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "TRPG Chat",
+  "identifier": "com.guyuemochen.trpgchat.desktop",
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDQzMjI1RkEwNjgxMEY3NUQKUldSZDl4Qm9vRjhpUTVWMUFRMHl2T0hmUFZHdXFiTE14TWJqd2VhSkRiSEcvd0hYbmZxSnZaS1gK",
+      "endpoints": [
+        "https://github.com/trpg-chat/trpg-chat-desktop-client/releases/latest/download/latest.json"
+      ],
+      "requireSignedVersion": true
+    }
+  }
+}
