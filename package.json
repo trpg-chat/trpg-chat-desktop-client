@@ -1,0 +1,12 @@
+{
+  "name": "trpg-chat-desktop",
+  "version": "0.3.1",
+  "private": true,
+  "scripts": {
+    "tauri": "tauri",
+    "dev": "tauri dev --no-dev-server"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.0.0"
+  }
+}

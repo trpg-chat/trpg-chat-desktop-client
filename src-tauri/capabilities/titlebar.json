@@ -1,0 +1,15 @@
+{
+  "identifier": "titlebar",
+  "description": "Only bundled titlebars control their window and open the desktop menus.",
+  "webviews": ["settings", "chat"],
+  "permissions": [
+    "allow-open-menu",
+    "core:event:allow-listen",
+    "core:event:allow-unlisten",
+    "core:window:allow-start-dragging",
+    "core:window:allow-minimize",
+    "core:window:allow-toggle-maximize",
+    "core:window:allow-is-maximized",
+    "core:window:allow-close"
+  ]
+}
