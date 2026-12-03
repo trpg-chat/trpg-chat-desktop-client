@@ -4,9 +4,12 @@
   "private": true,
   "scripts": {
     "tauri": "tauri",
-    "dev": "tauri dev --no-dev-server"
+    "dev": "tauri dev --no-dev-server",
+    "format": "prettier --write ui",
+    "format:check": "prettier --check ui"
   },
   "devDependencies": {
-    "@tauri-apps/cli": "^2.0.0"
+    "@tauri-apps/cli": "^2.0.0",
+    "prettier": "3.9.10"
   }
 }

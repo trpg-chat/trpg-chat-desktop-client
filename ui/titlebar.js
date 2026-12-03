@@ -13,10 +13,12 @@ bar.innerHTML = `
 const caption = bar.querySelector('.window-caption');
 caption.textContent = bar.dataset.caption;
 if (bar.hasAttribute('data-chat')) {
-  void window.__TAURI__.webview.getCurrentWebview().listen('chat-caption', ({ payload }) => {
-    caption.textContent = payload;
-    caption.title = payload;
-  });
+  void window.__TAURI__.webview
+    .getCurrentWebview()
+    .listen('chat-caption', ({ payload }) => {
+      caption.textContent = payload;
+      caption.title = payload;
+    });
 }
 const maximize = bar.querySelector('[data-action="maximize"]');
 
@@ -38,7 +40,11 @@ bar.addEventListener('mousedown', (event) => {
 
 function openMenu(trigger) {
   const { left, bottom } = trigger.getBoundingClientRect();
-  return window.__TAURI__.core.invoke('open_menu', { id: trigger.dataset.menu, x: left, y: bottom });
+  return window.__TAURI__.core.invoke('open_menu', {
+    id: trigger.dataset.menu,
+    x: left,
+    y: bottom,
+  });
 }
 
 bar.addEventListener('keydown', (event) => {
@@ -53,7 +59,8 @@ bar.addEventListener('click', (event) => {
   if (!trigger) return;
   if (trigger.dataset.menu) void openMenu(trigger);
   else if (trigger.dataset.action === 'minimize') void appWindow.minimize();
-  else if (trigger.dataset.action === 'maximize') void appWindow.toggleMaximize();
+  else if (trigger.dataset.action === 'maximize')
+    void appWindow.toggleMaximize();
   else if (trigger.dataset.action === 'close') void appWindow.close();
 });
 
