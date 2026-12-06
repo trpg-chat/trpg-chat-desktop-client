@@ -7,9 +7,9 @@ export const appearanceOptions = [
 
 export type AppearanceTheme = typeof appearanceOptions[number]['id']
 
-const storageKey = (userId: number) => `trpg-chat:appearance:${serverOrigin()}:${userId}`
+const storageKey = (userId?: number) => `trpg-chat:appearance:${serverOrigin()}:${userId ?? 'last'}`
 
-export function readAppearance(userId: number): AppearanceTheme {
+export function readAppearance(userId?: number): AppearanceTheme {
   try {
     if (localStorage.getItem(storageKey(userId)) === 'dnd') return 'dnd'
   } catch {
@@ -18,7 +18,23 @@ export function readAppearance(userId: number): AppearanceTheme {
   return 'coc'
 }
 
+export function applyAppearance(theme: AppearanceTheme) {
+  document.documentElement.dataset.theme = theme
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content',
+    getComputedStyle(document.documentElement).getPropertyValue('--background').trim())
+}
+
+export function rememberAppearance(theme: AppearanceTheme) {
+  applyAppearance(theme)
+  try {
+    localStorage.setItem(storageKey(), theme)
+  } catch {
+    // The current page retains the theme in memory.
+  }
+}
+
 export function saveAppearance(userId: number, theme: AppearanceTheme) {
+  rememberAppearance(theme)
   try {
     localStorage.setItem(storageKey(userId), theme)
   } catch {
