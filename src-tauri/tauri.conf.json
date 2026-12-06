@@ -4,7 +4,9 @@
   "version": "0.3.1",
   "identifier": "io.github.trpg-chat.desktop-client",
   "build": {
-    "frontendDist": "../ui"
+    "beforeDevCommand": "npm run build:frontend",
+    "beforeBuildCommand": "npm run build:frontend",
+    "frontendDist": "../dist"
   },
   "app": {
     "withGlobalTauri": true,

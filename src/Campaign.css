@@ -1,0 +1,32 @@
+.campaign-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+.room-information { min-width: 0; width: 100%; }
+.room-information .campaign-heading { flex-wrap: wrap; margin-bottom: 9px; }
+.room-information h3 { overflow-wrap: anywhere; font: 650 19px/1.45 var(--heading); }
+.room-information dl { margin: 0; }
+.room-information dl > div { display: grid; grid-template-columns: 5em minmax(0,1fr); gap: 6px; padding-block: 2px; }
+.room-information dt { color: var(--muted-foreground); }
+.room-information dd { margin: 0; overflow-wrap: anywhere; }
+.room-information section { margin-top: 14px; }
+.room-information section h4 { margin: 0 0 3px; }
+.room-information section p { white-space: pre-wrap; overflow-wrap: anywhere; }
+.campaign-roster { display: grid; gap: 14px; font-size: 13px; }
+.campaign-roster h3 { margin: 0 0 6px; font-size: 14px; }
+.campaign-roster h3 small { color: var(--muted-foreground); }
+.campaign-roster ul { padding: 0; margin: 0; list-style: none; }
+.campaign-roster li { display: flex; align-items: center; gap: 8px; padding-block: 5px; border-top: 1px solid var(--border); }
+.campaign-roster li > span:nth-child(2) { min-width: 0; overflow-wrap: anywhere; flex: 1; }
+.campaign-roster li .avatar { width: 28px; height: 28px; }
+.campaign-section { display: grid; gap: 12px; font-size: 13px; }
+.campaign-section h3 { font-size: 14px; }
+.campaign-section p { white-space: pre-wrap; overflow-wrap: anywhere; }
+.campaign-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+.campaign-person { display: flex; align-items: center; gap: 8px; padding-block: 7px; border-bottom: 1px solid var(--border); }
+.campaign-person > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.campaign-person .button { padding: 6px 8px; font-size: 12px; }
+.campaign-admins { border: 1px solid var(--border); padding: 12px; border-radius: 8px; max-height: 240px; overflow: auto; }
+.campaign-admins legend { font-size: 13px; padding-inline: 5px; }
+.campaign-notice { padding: 12px; border: 1px solid var(--border); border-radius: 8px; }
+.campaign-notice time { display: block; color: var(--muted-foreground); font-size: 11px; margin: 6px 0; }
+.campaign-invitations { padding: 12px 18px; border-bottom: 1px solid var(--border); flex: 0 0 auto; max-height: 180px; overflow: auto; }
+.campaign-invitations h2 { font-size: 14px; }
+.campaign-invitations .campaign-person { font-size: 13px; }
