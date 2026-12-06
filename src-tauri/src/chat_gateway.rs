@@ -18,7 +18,6 @@ const CHAT_CSP: &str = "default-src 'self'; script-src 'self'; style-src 'self' 
     frame-src 'none'; frame-ancestors 'none'; form-action 'self'";
 
 pub struct Gateway {
-    pub server: Url,
     pub local_url: Url,
     task: tauri::async_runtime::JoinHandle<()>,
 }
@@ -42,15 +41,13 @@ struct ChatSite {
 }
 
 impl Gateway {
-    pub async fn start(
-        app: &AppHandle,
-        server: Url,
-    ) -> Result<Self, Box<dyn std::error::Error + Send + Sync>> {
+    pub async fn start(app: &AppHandle) -> Result<Self, Box<dyn std::error::Error + Send + Sync>> {
+        let server = crate::server::official_url();
         let upstream_origin = server.origin().ascii_serialization();
         let server_id = format!("{:x}", Sha256::digest(&upstream_origin));
         let config_dir = app.path().app_config_dir()?;
         fs::create_dir_all(&config_dir)?;
-        // Keep a stable WebView origin for each server so settings and drafts survive restarts.
+        // Keep the existing official WebView origin so settings and drafts survive upgrades.
         let port_file = config_dir.join(format!("chat-port-{server_id}.txt"));
         let saved_port = fs::read_to_string(&port_file)
             .ok()
@@ -85,7 +82,7 @@ impl Gateway {
             .build()?;
         let site = Arc::new(ChatSite {
             app: app.clone(),
-            upstream: server.clone(),
+            upstream: server,
             local_origin,
             local_host: address.to_string(),
             session_name: format!("trpg_desktop_{server_id}"),
@@ -112,11 +109,7 @@ impl Gateway {
                 eprintln!("Local chat UI stopped: {error}");
             }
         });
-        Ok(Self {
-            server,
-            local_url,
-            task,
-        })
+        Ok(Self { local_url, task })
     }
 }
 
@@ -355,7 +348,7 @@ fn unavailable() -> Response {
     (
         StatusCode::BAD_GATEWAY,
         [(header::CONTENT_TYPE, "application/json; charset=utf-8")],
-        r#"{"message":"无法连接聊天服务器。请检查网络或在营火菜单中打开服务器设置。"}"#,
+        r#"{"message":"无法连接营火官方服务器。请检查网络后重试。"}"#,
     )
         .into_response()
 }

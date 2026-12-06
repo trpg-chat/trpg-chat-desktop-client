@@ -1,7 +1,7 @@
-use crate::{chat_gateway, server, ChatOrigin, CHAT};
+use crate::{chat_gateway, server, CHAT};
 use tauri::{
     webview::{NewWindowResponse, PageLoadEvent, WebviewBuilder, WebviewWindowBuilder},
-    AppHandle, Emitter, EventTarget, LogicalPosition, LogicalSize, Manager, Rect, Url, WebviewUrl,
+    AppHandle, Emitter, EventTarget, LogicalPosition, LogicalSize, Rect, Url, WebviewUrl,
     WebviewWindow,
 };
 
@@ -39,16 +39,7 @@ fn chat_title(document_title: &str) -> String {
     }
 }
 
-pub fn open(app: &AppHandle, origin: &ChatOrigin, url: Url) -> tauri::Result<()> {
-    if let Some(chat) = app.get_webview(CONTENT) {
-        chat.navigate(url)?;
-        let window = chat.window();
-        let _ = window.unminimize();
-        let _ = window.set_focus();
-        let _ = chat.set_focus();
-        return Ok(());
-    }
-
+pub fn open(app: &AppHandle, url: Url) -> tauri::Result<()> {
     let shell = WebviewWindowBuilder::new(app, CHAT, WebviewUrl::App("chat.html".into()))
         .title(DEFAULT_TITLE)
         .decorations(false)
@@ -66,16 +57,16 @@ pub fn open(app: &AppHandle, origin: &ChatOrigin, url: Url) -> tauri::Result<()>
         .on_new_window(|_, _| NewWindowResponse::Deny)
         .build()?;
 
-    let opened = attach_content(&shell, origin, url);
+    let opened = attach_content(&shell, url);
     if opened.is_err() {
         let _ = shell.destroy();
     }
     opened
 }
 
-fn attach_content(shell: &WebviewWindow, origin: &ChatOrigin, url: Url) -> tauri::Result<()> {
+fn attach_content(shell: &WebviewWindow, url: Url) -> tauri::Result<()> {
     shell.hide_menu()?;
-    let allowed = origin.0.clone();
+    let allowed = url.clone();
     let builder = WebviewBuilder::new(CONTENT, WebviewUrl::External(url))
         .on_document_title_changed(|content, title| {
             let title = chat_title(&title);
@@ -83,12 +74,7 @@ fn attach_content(shell: &WebviewWindow, origin: &ChatOrigin, url: Url) -> tauri
             let _ = content.emit_to(EventTarget::webview(CHAT), CAPTION_EVENT, title);
         })
         .on_navigation(move |target| {
-            if allowed
-                .read()
-                .unwrap()
-                .as_ref()
-                .is_some_and(|current| server::same_origin(current, target))
-            {
+            if server::same_origin(&allowed, target) {
                 return chat_gateway::is_chat_page(target.path())
                     || chat_gateway::is_file_download(target.path(), target.query());
             }
