@@ -1,4 +1,4 @@
-use crate::{server, ChatOrigin, CHAT};
+use crate::{chat_gateway, server, ChatOrigin, CHAT};
 use tauri::{
     webview::{NewWindowResponse, PageLoadEvent, WebviewBuilder, WebviewWindowBuilder},
     AppHandle, Emitter, EventTarget, LogicalPosition, LogicalSize, Manager, Rect, Url, WebviewUrl,
@@ -83,13 +83,22 @@ fn attach_content(shell: &WebviewWindow, origin: &ChatOrigin, url: Url) -> tauri
             let _ = content.emit_to(EventTarget::webview(CHAT), CAPTION_EVENT, title);
         })
         .on_navigation(move |target| {
-            allowed
+            if allowed
                 .read()
                 .unwrap()
                 .as_ref()
                 .is_some_and(|current| server::same_origin(current, target))
+            {
+                return chat_gateway::is_chat_page(target.path())
+                    || chat_gateway::is_file_download(target.path(), target.query());
+            }
+            open_external(target);
+            false
         })
-        .on_new_window(|_, _| NewWindowResponse::Deny);
+        .on_new_window(|target, _| {
+            open_external(&target);
+            NewWindowResponse::Deny
+        });
     let window = shell.as_ref().window();
     let bounds = content_bounds(window.inner_size()?.to_logical(window.scale_factor()?));
     let chat = window.add_child(builder, bounds.position, bounds.size)?;
@@ -128,6 +137,15 @@ fn attach_content(shell: &WebviewWindow, origin: &ChatOrigin, url: Url) -> tauri
     shell.show()?;
     let _ = chat.set_focus();
     Ok(())
+}
+
+fn open_external(target: &Url) {
+    if matches!(target.scheme(), "https" | "http")
+        && target.username().is_empty()
+        && target.password().is_none()
+    {
+        let _ = open::that_detached(target.as_str());
+    }
 }
 
 #[cfg(test)]

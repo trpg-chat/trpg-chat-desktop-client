@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>营火 · 服务器设置</title>
+    <link rel="stylesheet" href="titlebar.css" />
+    <link rel="stylesheet" href="settings.css" />
+    <script src="titlebar.js" defer></script>
+    <script src="settings.js" defer></script>
+  </head>
+  <body>
+    <nav
+      class="titlebar"
+      aria-label="窗口菜单和控件"
+      data-caption="服务器设置"
+    ></nav>
+    <div class="settings-content">
+      <main>
+        <header>
+          <span class="mark" aria-hidden="true">营</span>
+          <h1>连接营火</h1>
+        </header>
+        <form>
+          <label for="address">聊天服务器地址</label>
+          <input
+            id="address"
+            name="address"
+            type="url"
+            inputmode="url"
+            autocomplete="url"
+            aria-describedby="address-hint connection-error"
+            required
+            spellcheck="false"
+          />
+          <p id="address-hint" class="hint">
+            填写聊天站点的首页地址。公网服务器请使用 HTTPS。
+          </p>
+          <p id="connection-error" class="error" role="alert" hidden></p>
+          <footer>
+            <p>下次启动时将自动连接此地址。</p>
+            <button type="submit">连接服务器</button>
+          </footer>
+        </form>
+      </main>
+    </div>
+  </body>
+</html>
