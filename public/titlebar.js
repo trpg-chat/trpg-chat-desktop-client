@@ -12,14 +12,12 @@ bar.innerHTML = `
 
 const caption = bar.querySelector('.window-caption');
 caption.textContent = bar.dataset.caption;
-if (bar.hasAttribute('data-chat')) {
-  void window.__TAURI__.webview
-    .getCurrentWebview()
-    .listen('chat-caption', ({ payload }) => {
-      caption.textContent = payload;
-      caption.title = payload;
-    });
-}
+void window.__TAURI__.webview
+  .getCurrentWebview()
+  .listen('chat-caption', ({ payload }) => {
+    caption.textContent = payload;
+    caption.title = payload;
+  });
 const maximize = bar.querySelector('[data-action="maximize"]');
 
 async function updateMaximizeButton() {

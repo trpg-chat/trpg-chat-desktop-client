@@ -61,7 +61,7 @@ export default function Guide() {
           </ol>
           <p>没有服务器邀请也可以去公共跑团栏找团。<a href="#play">查看报名步骤</a></p>
           <h3>用桌面客户端连接</h3>
-          <p>连接同一站点时，可以用网页版的账号登录。需要换站点时，从客户端的「营火」菜单打开「服务器设置…」，填聊天站点的首页地址，再点「连接服务器」。</p>
+          <p>桌面端打开后会自动连接营火官方站点，可以用官方网页版的账号登录。</p>
         </section>
         <section id="chat" tabIndex={-1} aria-labelledby="guide-chat">
           <h2 id="guide-chat">{chapters.chat}</h2>

@@ -1,6 +1,0 @@
-{
-  "identifier": "server-settings",
-  "description": "Only the bundled settings window may read or change the chat server address.",
-  "windows": ["settings"],
-  "permissions": ["allow-server-settings", "allow-connect"]
-}
