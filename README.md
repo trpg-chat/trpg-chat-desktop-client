@@ -26,6 +26,8 @@ npm run tauri -- build --no-bundle -- --locked
 
 ## 许可证
 
-本仓的源码、文档和独立图标采用 [Apache License 2.0](LICENSE)。团录及其名称和标志的商标权保留。第三方依赖各自适用其许可证。
+本仓库采用 [PolyForm Noncommercial License 1.0.0](LICENSE)。原版或改版的商业用途如超出公开许可范围，须另行取得书面授权。适用范围、历史版本与第三方授权见[许可证说明](LICENSE-SCOPE.md)。
+
+团录及其名称和标志的商标权保留。
 
 [Tauri 系统依赖](https://v2.tauri.app/start/prerequisites/) · [本仓 Releases](https://github.com/trpg-chat/trpg-chat-desktop-client/releases) · [官网桌面端下载](https://trpg-chat.guyuemochen.tech/download/)

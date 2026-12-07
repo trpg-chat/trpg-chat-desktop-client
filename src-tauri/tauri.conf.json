@@ -19,6 +19,11 @@
   "bundle": {
     "active": true,
     "targets": "all",
+    "resources": {
+      "../LICENSE": "licenses/LICENSE",
+      "../LICENSE-APACHE-2.0": "licenses/LICENSE-APACHE-2.0",
+      "../LICENSE-SCOPE.md": "licenses/LICENSE-SCOPE.md"
+    },
     "icon": [
       "icons/icon.png",
       "icons/icon.icns",
